@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interesting — short talks about interesting things</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141414;
+    --paper: #ffffff;
+    --wash: #f4f3ef;
+    --coral: #ff405f;
+    --teal: #06333d;
+    --muted: #6b6b6b;
+    --line: #e4e2dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    /* faint typewriter-paper grid */
+    background-image:
+      linear-gradient(rgba(0,0,0,0.014) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.014) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 64px 24px 40px;
+  }
+
+  .hero-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-cards {
+    position: relative;
+    z-index: 3;
+    margin-right: -72px;
+    flex: 0 1 auto;
+    max-width: 54%;
+  }
+
+  .box {
+    background: var(--paper);
+    box-shadow: 6px 6px 0 rgba(20,20,20,0.06);
+    border: 1px solid var(--line);
+  }
+
+  .box-title {
+    padding: 18px 26px;
+    margin-bottom: 14px;
+  }
+
+  .box-title h1 {
+    margin: 0;
+    font-size: clamp(38px, 5.6vw, 74px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 0.95;
+  }
+
+  .caret {
+    color: var(--coral);
+    font-weight: 700;
+    animation: blink 1.05s steps(1) infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .box-tag {
+    padding: 12px 26px;
+    display: inline-block;
+  }
+
+  .box-tag p {
+    margin: 0;
+    font-size: clamp(15px, 2.4vw, 19px);
+  }
+
+  .hero-gif {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-gif img {
+    display: block;
+    width: clamp(300px, 38vw, 460px);
+    max-width: 82vw;
+    border: 1px solid var(--ink);
+    box-shadow: 8px 8px 0 rgba(20,20,20,0.10);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block { padding: 26px 0; }
+
+  .secret {
+    background: #fff5f6;
+    border: 1px dashed var(--coral);
+    padding: 22px 26px;
+    margin: 24px 0 8px;
+  }
+  .secret p { margin: 0 0 10px; }
+  .secret p:last-child { margin-bottom: 0; }
+  .secret .sign { color: var(--muted); font-style: italic; }
+  .hush { font-size: 26px; }
+
+  h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin: 8px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    display: inline-block;
+  }
+  h2::before { content: "■ "; color: var(--coral); }
+
+  .lead {
+    font-size: clamp(16px, 2.5vw, 20px);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  a.ext {
+    color: var(--coral);
+    text-decoration: none;
+    border-bottom: 2px solid var(--coral);
+    padding-bottom: 1px;
+    transition: background .1s ease;
+  }
+  a.ext:hover { background: #ffe1e6; }
+
+  /* info cards */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .fact {
+    border: 1px solid var(--line);
+    box-shadow: 5px 5px 0 rgba(20,20,20,0.05);
+    padding: 18px 20px;
+    background: var(--paper);
+  }
+  .fact .label {
+    color: var(--coral);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .fact .val { font-size: 15px; }
+  .fact .val strong { font-weight: 700; }
+
+  .nb {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: var(--wash);
+    border-left: 3px solid var(--teal);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .nb b { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: var(--teal); }
+
+  /* examples */
+  .examples {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .examples li {
+    padding: 9px 0 9px 26px;
+    position: relative;
+    break-inside: avoid;
+    border-bottom: 1px dotted var(--line);
+    font-size: 15px;
+  }
+  .examples li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  /* CTA */
+  .cta-block {
+    text-align: center;
+    padding: 48px 0 20px;
+  }
+  .cta-block .big {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 14px;
+  }
+  .cta-block .sub {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: 16px;
+    color: #333;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 30px;
+    border: 1px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .cta:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  .cta:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px 56px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  footer .dot { color: var(--coral); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 720px) {
+    .hero { padding: 40px 20px 20px; }
+    .hero-cards { margin-right: 0; margin-bottom: -34px; width: 100%; text-align: center; }
+    .box-tag { display: inline-block; }
+    .hero-gif img { box-shadow: 6px 6px 0 rgba(20,20,20,0.10); }
+    .facts { grid-template-columns: 1fr; }
+    .examples { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-cards">
+        <div class="box box-title">
+          <h1>Interesting<span class="caret">_</span></h1>
+        </div>
+        <div class="box box-tag">
+          <p>Short talks about interesting things.</p>
+        </div>
+      </div>
+      <div class="hero-gif">
+        <img src="https://media1.tenor.com/m/HG3Y8klpPBcAAAAd/hmmm-mmmm.gif" alt="Batman looking at a card: hmm, interesting">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="block">
+      <p class="lead">
+        In May, we go to an annual conference called <a class="ext" href="https://interesting.blot.im/" target="_blank" rel="noopener"><em>Interesting</em></a>, held in London.
+        We listen to short talks about interesting things. We love it so much that we're
+        bringing the format to Brink and Africa Practice this summer, and we'd love you
+        to be a part of it.
+      </p>
+
+      <div class="secret">
+        <p>This is an off-the-radar side quest, so that we can surprise and delight.
+        Please don't share this mission with anyone else. Especially not SLT, or
+        Brinksters / APers who can't keep secrets. Say nothing.</p>
+        <p><span class="hush">🤫</span></p>
+        <p class="sign">From Rob &amp; Flic.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What you need to know</h2>
+      <div class="facts">
+        <div class="fact">
+          <div class="label">When</div>
+          <div class="val"><strong>Wed 26th &amp; Thurs 27th August</strong>, around lunchtime.</div>
+        </div>
+        <div class="fact">
+          <div class="label">The format</div>
+          <div class="val">8 speakers, 2 days. Short talks, hosted on Zoom, split across the two days.</div>
+        </div>
+        <div class="fact">
+          <div class="label">What to talk about</div>
+          <div class="val">A subject you find <strong>really interesting</strong>, that is completely non-work related.</div>
+        </div>
+        <div class="fact">
+          <div class="label">How long</div>
+          <div class="val"><strong>9–10 minutes.</strong> Slides or no slides, doesn't matter.</div>
+        </div>
+      </div>
+
+      <div class="nb">
+        <b>NB</b><br>
+        It is not your job to inform or entertain. Your only job is to talk about
+        something that's interesting to you. We'll make it very clear to the audience
+        that it's their job to be interested. The joy is that the audience is only ever
+        10 minutes away from a new topic.
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Previous Interesting talks we've seen and loved</h2>
+      <ul class="examples">
+        <li>Sea monkeys and neo-nazis</li>
+        <li>Growing up in care in the 1960s and 70s</li>
+        <li>Brecht</li>
+        <li>The last song on Radiohead's 7th album</li>
+        <li>Why taps are more annoying than they used to be</li>
+        <li>Found shopping lists</li>
+        <li>The neurodiversity of cosplay</li>
+        <li>Newspaper obituaries</li>
+      </ul>
+    </section>
+
+    <section class="cta-block">
+      <p class="big">So, are you in?</p>
+      <p class="sub">
+        Is there something you find really interesting that you could talk about for
+        9 minutes? Knowing you, there almost certainly is.
+      </p>
+      <a class="cta" href="mailto:flic@hellobrink.co,rob@hellobrink.co?subject=I'm%20in%20for%20Interesting&amp;body=Ok%2C%20you%20got%20me.%20I'm%20in!%0A%0AHere's%20what%20I%20could%20talk%20about%3A%0A%0A">Yes, I'm in →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    interesting.hellobrink.co <span class="dot">·</span> an off-the-radar Brink &amp; Africa Practice side quest <span class="dot">·</span> 🤫
+  </footer>
+
+</body>
+</html>
